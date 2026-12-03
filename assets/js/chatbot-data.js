@@ -24,7 +24,8 @@
             whatsappUrl:
                 'https://wa.me/918838009898?text=Hello%20Moxman%20Fintech%2C%20I%27d%20like%20to%20know%20more%20about%20your%20employee%20benefits%20and%20insurance%20solutions%20for%20my%20organisation.',
             whatsappLabel: 'Chat on WhatsApp',
-            phoneDisplay: '+91 88380 09898'
+            phoneDisplay: '+91 88380 09898',
+            email: 'help@moxmanfintech.com'
         },
         fallback: {
             reply:
@@ -116,7 +117,7 @@
                 keywords: ['talk', 'contact', 'quote', 'demo', 'call', 'phone', 'whatsapp', 'advisor', 'sales', 'support', 'help'],
                 phrases: ['talk to us', 'request a quote', 'get quote', 'get in touch'],
                 reply:
-                    'You can connect directly with our employee benefits team via our Get a Quote page, message us on WhatsApp, or call +91 88380 09898.',
+                    'You can connect directly with our employee benefits team via our Get a Quote page, message us on WhatsApp, email help@moxmanfintech.com, or call +91 88380 09898.',
                 showContacts: true
             }
         ]
