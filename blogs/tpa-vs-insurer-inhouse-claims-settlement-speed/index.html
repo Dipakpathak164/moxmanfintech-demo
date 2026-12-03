@@ -1234,9 +1234,155 @@ document.addEventListener('DOMContentLoaded', function() {
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
             </svg>
         </a>
+        <!-- Chatbot Launcher Wrapper -->
+        <div id="moxmanChatLauncherWrap" class="moxman-chat-launcher-wrap pointer-events-auto">
+            <div id="moxmanChatNudge" class="moxman-chat-nudge" role="status" aria-live="polite" hidden>
+                <span>Need help?</span>
+            </div>
+            <button
+                type="button"
+                id="moxmanChatLauncher"
+                class="moxman-chat-launcher focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df2065] focus-visible:ring-offset-2"
+                aria-label="Open Moxman Assistant chat"
+                aria-expanded="false"
+                aria-controls="moxmanChatWindow"
+            >
+                <svg class="moxman-bot-face" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+                    <line x1="32" y1="6" x2="32" y2="14" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="32" cy="5.5" r="3" fill="#ff4d88" stroke="#ffffff" stroke-width="1.5" />
+                    <rect x="6" y="26" width="6" height="14" rx="3" fill="#ffffff" opacity="0.9" />
+                    <rect x="52" y="26" width="6" height="14" rx="3" fill="#ffffff" opacity="0.9" />
+                    <rect x="11" y="14" width="42" height="36" rx="14" fill="#ffffff" />
+                    <rect x="16" y="20" width="32" height="20" rx="9" fill="#141b3f" />
+                    <g transform="translate(24.5, 30)">
+                        <g class="moxman-bot-eye-group">
+                            <ellipse class="moxman-bot-eye" cx="0" cy="0" rx="4.4" ry="4.6" fill="#ffffff" />
+                            <g class="moxman-bot-pupil-wrap">
+                                <circle class="moxman-bot-pupil" data-eye="left" cx="0" cy="0" r="2.1" fill="#141b3f" />
+                                <circle class="moxman-bot-glint" cx="0.9" cy="-1.1" r="0.7" fill="#ffffff" />
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(39.5, 30)">
+                        <g class="moxman-bot-eye-group">
+                            <ellipse class="moxman-bot-eye" cx="0" cy="0" rx="4.4" ry="4.6" fill="#ffffff" />
+                            <g class="moxman-bot-pupil-wrap">
+                                <circle class="moxman-bot-pupil" data-eye="right" cx="0" cy="0" r="2.1" fill="#141b3f" />
+                                <circle class="moxman-bot-glint" cx="0.9" cy="-1.1" r="0.7" fill="#ffffff" />
+                            </g>
+                        </g>
+                    </g>
+                    <path d="M26 44.5 Q32 48.2 38 44.5" fill="none" stroke="#3d1561" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
     </div>
 
-    <!-- Deferred Bundled JavaScript (GSAP + ScrollTrigger + Lenis) -->
+    <!-- Chatbot Root & Dialog Window -->
+    <div id="moxmanChatbotRoot" class="moxman-chatbot-root" data-base-url="../../" data-static-links="true">
+        <section
+            id="moxmanChatWindow"
+            class="moxman-chat-window"
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="moxmanChatTitle"
+            aria-hidden="true"
+            hidden
+        >
+            <header class="moxman-chat-header">
+                <div class="moxman-chat-header-id">
+                    <div class="moxman-chat-header-avatar" aria-hidden="true">
+                        <svg class="moxman-bot-face moxman-bot-face--sm" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+                            <line x1="32" y1="6" x2="32" y2="14" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                            <circle cx="32" cy="5.5" r="3" fill="#ff4d88" stroke="#ffffff" stroke-width="1.5" />
+                            <rect x="11" y="14" width="42" height="36" rx="14" fill="#ffffff" />
+                            <rect x="16" y="20" width="32" height="20" rx="9" fill="#141b3f" />
+                            <g transform="translate(24.5, 30)">
+                                <g class="moxman-bot-eye-group">
+                                    <ellipse class="moxman-bot-eye" cx="0" cy="0" rx="4.4" ry="4.6" fill="#ffffff" />
+                                    <g class="moxman-bot-pupil-wrap">
+                                        <circle class="moxman-bot-pupil" data-eye="left" cx="0" cy="0" r="2.1" fill="#141b3f" />
+                                        <circle class="moxman-bot-glint" cx="0.9" cy="-1.1" r="0.7" fill="#ffffff" />
+                                    </g>
+                                </g>
+                            </g>
+                            <g transform="translate(39.5, 30)">
+                                <g class="moxman-bot-eye-group">
+                                    <ellipse class="moxman-bot-eye" cx="0" cy="0" rx="4.4" ry="4.6" fill="#ffffff" />
+                                    <g class="moxman-bot-pupil-wrap">
+                                        <circle class="moxman-bot-pupil" data-eye="right" cx="0" cy="0" r="2.1" fill="#141b3f" />
+                                        <circle class="moxman-bot-glint" cx="0.9" cy="-1.1" r="0.7" fill="#ffffff" />
+                                    </g>
+                                </g>
+                            </g>
+                            <path d="M26 44.5 Q32 48.2 38 44.5" fill="none" stroke="#3d1561" stroke-width="2.4" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="moxman-chat-header-meta">
+                        <h2 id="moxmanChatTitle" class="moxman-chat-title">Moxman Assistant</h2>
+                        <p class="moxman-chat-subtitle">Employee benefits guide</p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    id="moxmanChatClose"
+                    class="moxman-chat-close focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#212c65]"
+                    aria-label="Close Moxman Assistant"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </header>
+
+            <div
+                id="moxmanChatMessages"
+                class="moxman-chat-messages"
+                data-lenis-prevent
+                role="log"
+                aria-live="polite"
+                aria-relevant="additions"
+                tabindex="0"
+            >
+                <div id="moxmanChatTyping" class="moxman-chat-typing" hidden aria-hidden="true">
+                    <span class="moxman-typing-dot"></span>
+                    <span class="moxman-typing-dot"></span>
+                    <span class="moxman-typing-dot"></span>
+                </div>
+            </div>
+
+            <div
+                id="moxmanChatQuickReplies"
+                class="moxman-chat-quick-replies"
+                data-lenis-prevent
+                aria-label="Suggested questions"
+            ></div>
+
+            <form id="moxmanChatForm" class="moxman-chat-form" autocomplete="off">
+                <label for="moxmanChatInput" class="sr-only">Ask Moxman Assistant a question</label>
+                <input
+                    type="text"
+                    id="moxmanChatInput"
+                    class="moxman-chat-input"
+                    placeholder="Ask about plans, claims, or quotes..."
+                    maxlength="400"
+                />
+                <button
+                    type="submit"
+                    id="moxmanChatSend"
+                    class="moxman-chat-send focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3d1561] focus-visible:ring-offset-2"
+                    aria-label="Send message"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    </svg>
+                </button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Chatbot Knowledge Base & Deferred Bundled JavaScript (GSAP + ScrollTrigger + Lenis) -->
+    <script src="../../assets/js/chatbot-data.js" defer></script>
     <script src="../../assets/js/app.min.js" defer></script>
 </body>
 </html>
